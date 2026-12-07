@@ -22,7 +22,7 @@ jobs:
             portable: compuquiet.exe
             suffix: windows-x64.exe
             bundles: nsis
-          - os: ubuntu-latest
+          - os: ubuntu-24.04 # WebKitGTK WebDriver is available on this image.
             portable: compuquiet
             suffix: linux-x64
             bundles: appimage,deb
@@ -57,7 +57,7 @@ jobs:
           cache-on-failure: true
 
       - name: Linux system dependencies
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y \
