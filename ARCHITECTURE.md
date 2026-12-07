@@ -606,8 +606,7 @@ banner's action moves the file to `settings.json.bad`.
   (`scripts/check-update-key.mjs`, key IDs only), adds per-platform SHA-256
   sums and the `latest.json` the updater reads (`scripts/latest-json.mjs`:
   one signed Windows, Linux and macOS bundle each, never the portable copy),
-  and only then publishes; `audit` runs `cargo audit` and
-  `npm audit --omit=dev` weekly and only reports. `verify` and `release`
+  and only then publishes. `verify` and `release`
   install exactly the compiler `rust-toolchain.toml` pins. Nothing is
   code-signed with a publisher certificate or notarised: the bundles carry
   only the updater's minisign signature, which the app itself checks. Never
